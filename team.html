@@ -27,37 +27,47 @@
     </header>
 
     <section class="section container">
-        <h2 class="section-title">Team Roster & Responsibilities</h2>
-        <p class="section-subtitle">Project Team & Individual Contributions</p>
+        <h2 class="section-title">Team Roster &amp; Responsibilities</h2>
+        <p class="section-subtitle">Project Team &amp; Individual Contributions</p>
 
         <div style="margin-bottom: 2.5rem; margin-top: 2rem;">
             <h3 style="color: #026937; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">Daniel Blair</h3>
-            <p><strong>Role:</strong> Website Developer & Software Architecture</p>
+            <p><strong>Role:</strong> Website Developer, Software Architecture &amp; Full-Stack Systems Integration</p>
             <ul>
                 <li>Built Raider Trainer team website (this website)</li>
                 <li>Assisted in the development of the front-end graphical user interface of the desktop application using PyQt6.</li>
                 <li>Designed and implemented the secure flat-file JSON data storage layer, SHA-256 password hashing, and automated account lockout security protocols.</li>
                 <li>Engineered window routing logic between authentication portals, administrator panels, and standard user workout dashboards.</li>
+                <li>Modularized the application backend into dedicated <code>core/</code> engines (<code>exercises.py</code>, <code>storage.py</code>, <code>audio_engine.py</code>, <code>hud_overlay.py</code>, and <code>mannequin_3d.py</code>) and upgraded authentication to per-user salted SHA-256 hashing (<code>salt$hash</code>) with constant-time verification and mandatory password resets.</li>
+                <li>Expanded pose tracking from two exercises to six (adding Hammer Curl, Front Raise, and full-body/desk-mode Squat) with 3-stage posture calibration, Exponential Moving Average (EMA) smoothing, form-plane gating, and per-repetition Time Under Tension (concentric, isometric, and eccentric) telemetry.</li>
+                <li>Built the custom OpenCV biomechanical HUD overlay, interactive 3D anthropometric form guide, 22.05 kHz synthesized audio engine, modal EasyOCR dumbbell scanner, and validated manual weight input.</li>
+                <li>Implemented the persistent navigation sidebar, Weekly Goals progress ring, Saved Workout Routines, filterable Workout History with CSV export, interactive Progress &amp; Trends charts, Administrator audit logging and backup/restore snapshots, and SRS v3.0 / architecture diagrams.</li>
             </ul>
         </div>
 
         <div style="margin-bottom: 2.5rem;">
             <h3 style="color: #026937; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">Prince Patel</h3>
-            <p><strong>Role:</strong> Computer Vision & Sensor Integration</p>
+            <p><strong>Role:</strong> Computer Vision, Sensor Integration &amp; Repository Management</p>
             <ul>
                 <li>Built Raider Trainer desktop application backend.</li>
                 <li>Focused on OpenCV and YOLO pose-estimation frameworks.</li>
                 <li>Managing real-time video stream ingestion and processing pipelines for form feedback.</li>
+                <li>Developed the initial standalone YOLOv8 bicep curl pose-tracking module (<code>poseTracking/bicepCurl.py</code>) and EasyOCR dumbbell weight-recognition prototype (<code>ocr/ocr.py</code>).</li>
+                <li>Integrated real-time Bicep Curl and Shoulder Press tracking into <code>frontend.py</code> alongside live EasyOCR weight detection.</li>
+                <li>Created the initial JSON user and workout persistence files (<code>data/users.json</code> and <code>data/exercise.json</code>), prepared the transparent RaiderTrainer logo asset, and managed GitHub branch merges and pull request integration.</li>
             </ul>
         </div>
 
         <div style="margin-bottom: 2.5rem;">
             <h3 style="color: #026937; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">Dipika Jirel</h3>
-            <p><strong>Role:</strong> Front End Dev & UI/UX and Testing Integration</p>
+            <p><strong>Role:</strong> Front End Dev, UI/UX, OCR Validation &amp; Documentation</p>
             <ul>
                 <li>Assisted with design specifications, user workflow validation, and quality assurance testing.</li>
                 <li>Collaborated on user documentation and presentation deliverables.</li>
                 <li>Developed a version of the front end GUI of Raider Trainer desktop application.</li>
+                <li>Authored the foundational CustomTkinter desktop interface (<code>frontend.py</code>) and integrated live webcam workout tracking workflows.</li>
+                <li>Hardened the EasyOCR dumbbell weight scanner in <code>frontend.py</code> with missing-camera handling, exception guards, and weight input validation.</li>
+                <li>Built automated unit tests for OCR weight extraction (<code>test_weight_scanner.py</code>) and authored technical OCR documentation and manual test cases (<code>OCR_DOCUMENTATION.md</code> and <code>SCANNER_TESTING.md</code>).</li>
             </ul>
         </div>
     </section>
