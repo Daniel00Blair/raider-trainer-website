@@ -189,6 +189,27 @@
                     </ul>
                 </div>
             </div>
+            <!-- Week 11 -->
+        <div style="margin-bottom: 2.5rem;">
+            <h3 style="color: #026937; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">Week 11 (Nov 15 – Nov 21, 2026): Feature Expansion, Core Modularization &amp; 3D Biomechanics</h3>
+            <p><strong>Focus:</strong> Refactored the application into modular backend engines, expanded exercise coverage to six movements, and delivered the 3D form guide, biomechanical HUD, and longitudinal analytics suite.</p>
+            <ul>
+                <li><strong>Backend Modularization &amp; Security (Daniel Blair):</strong> Extracted core subsystems into <code>core/exercises.py</code>, <code>core/storage.py</code>, <code>core/audio_engine.py</code>, <code>core/hud_overlay.py</code>, and <code>core/mannequin_3d.py</code>; upgraded authentication to salted SHA-256 hashing (<code>salt$hash</code>) with forced password resets, schema migrations, and Administrator JSON backup/restore with pre-restore snapshots and audit logging.</li>
+                <li><strong>Six-Exercise Pose Engine &amp; Biomechanical HUD (Daniel Blair):</strong> Added Hammer Curl, Front Raise, and Squat tracking with 3-stage posture calibration, EMA angle smoothing, form-plane gating, per-rep Time Under Tension (concentric/isometric/eccentric) timing, synthesized 22.05 kHz audio cues, and a custom OpenCV angle/ROM HUD overlay.</li>
+                <li><strong>3D Form Guide, Analytics &amp; Scanner UI (Daniel Blair):</strong> Built the interactive 3D anthropometric mannequin guide, custom modal EasyOCR scanner with CLAHE/ROI preprocessing, manual weight validation, persistent sidebar navigation, Weekly Goals ring, Saved Routines, filterable Workout History with CSV export, and Progress &amp; Trends charts.</li>
+            </ul>
+        </div>
+
+        <!-- Week 12 -->
+        <div style="margin-bottom: 2.5rem;">
+            <h3 style="color: #026937; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">Week 12 (Nov 22 – Nov 30, 2026): Stability Hardening, OCR Testing, SRS v3.0 &amp; Final Demo Prep</h3>
+            <p><strong>Focus:</strong> Hardened camera/pose tracking and OCR edge cases, completed automated and manual scanner test suites, finalized SRS v3.0, and prepared demo datasets and documentation.</p>
+            <ul>
+                <li><strong>OCR Hardening, Unit Tests &amp; Documentation (Dipika Jirel):</strong> Improved missing-camera handling, exception guards, and weight input validation in <code>frontend.py</code>; authored automated OCR extraction unit tests (<code>test_weight_scanner.py</code>) and detailed scanner documentation and test cases (<code>OCR_DOCUMENTATION.md</code> and <code>SCANNER_TESTING.md</code>).</li>
+                <li><strong>Pose Tracking Resilience &amp; Analytics Polish (Daniel Blair):</strong> Added frame-level exception guards, side-resilient hip fallbacks, and upper-body desk-mode squat tracking in <code>core/exercises.py</code>; refined Hammer Curl and Lateral Raise form gates; upgraded Progress &amp; Trends date-range filtering and hover tooltips; and fixed 3D form guide text wrapping.</li>
+                <li><strong>Final Documentation &amp; Demo Preparation (Daniel Blair, Prince Patel, Dipika Jirel):</strong> Finalized SRS v3.0, updated Mermaid system architecture and workout pipeline diagrams on GitHub, pre-loaded demonstration datasets and backup snapshots in <code>data/</code>, and updated the project website for the final presentation.</li>
+            </ul>
+        </div>
             
 
         </div>
