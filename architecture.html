@@ -26,54 +26,96 @@
         </div>
     </header>
 
+    <!-- Modular System Architecture Section -->
     <section class="section container">
-        <h2 class="section-title">100% Python Architecture</h2>
-        <p class="section-subtitle">Built as a monolithic desktop application running multithreaded computer vision routines alongside local JSON data persistence.</p>
+        <h2 class="section-title">Modular Offline-First Python Architecture</h2>
+        <p class="section-subtitle">Decouples a CustomTkinter desktop interface (<code>frontend.py</code>) from specialized computer vision, 3D kinematics, audio synthesis, and local JSON persistence modules inside <code>core/</code>—running 100% locally on Windows without cloud dependencies.</p>
 
         <div class="arch-box">
             <div class="arch-tech-grid">
                 <div class="tech-item">
-                    <h4>UI & GUI Loop</h4>
-                    <p><strong>PyQt6 / PySide6</strong> event loop handling screen routing, user forms, and modal dialogs.</p>
+                    <h4>Presentation Layer (<code>frontend.py</code>)</h4>
+                    <p><strong>CustomTkinter 6.0.0</strong> dark-mode GUI (<code>1260&times;780</code> default) organized into persistent-sidebar User Hub views, full-viewport workout/guide screens, and a role-isolated Administrator Dashboard.</p>
                 </div>
                 <div class="tech-item">
-                    <h4>Camera Thread</h4>
-                    <p><strong>OpenCV (cv2)</strong> background worker streaming 30 FPS video feeds.</p>
+                    <h4>Pose &amp; Biomechanics (<code>core/exercises.py</code>)</h4>
+                    <p><strong>Ultralytics YOLOv8n-Pose</strong> (17 COCO keypoints, <code>imgsz=320</code>, <code>conf=0.30</code>) with CUDA/CPU acceleration, 3-stage calibration (5s / 2s &plusmn;14&deg; / 3s), EMA smoothing (&alpha; = 0.65), form-plane gates across 6 exercises, and contraction tempo timing.</p>
                 </div>
                 <div class="tech-item">
-                    <h4>Pose Engine</h4>
-                    <p><strong>Ultralytics YOLOv8</strong> extracting 17 body keypoints in real time.</p>
+                    <h4>Camera &amp; OCR Vision (OpenCV + EasyOCR)</h4>
+                    <p><strong>OpenCV</strong> (<code>CAP_DSHOW</code>, Camera 0&ndash;3) with automatic LAB CLAHE low-light enhancement and a 55%&times;45% ROI <strong>EasyOCR 1.7.2</strong> modal scanner (0.5&ndash;1500 lb/kg) using 2x bicubic upscaling and adaptive thresholding.</p>
                 </div>
+                <div class="tech-item">
+                    <h4>HUD &amp; 3D Form Guide (<code>core/hud_overlay.py</code> &amp; <code>mannequin_3d.py</code>)</h4>
+                    <p>Renders live joint nodes, angle sector arcs, a vertical ROM gauge, and a toggleable Picture-in-Picture reference overlay, alongside a depth-sorted 3D mannequin (360&deg; yaw, 5 presets, 1.0x/0.5x speed, and user body scaling).</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Audio Engine (<code>core/audio_engine.py</code>)</h4>
+                    <p>Synthesizes <strong>22.05 kHz</strong> 16-bit mono PCM WAV buffers in memory with smooth attack/decay envelopes and plays non-blocking cues via <code>winsound</code> with zero external audio files.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Security &amp; Storage (<code>core/storage.py</code>)</h4>
+                    <p>Enforces salted <strong>SHA-256</strong> password hashing (<code>salt$hash</code> via <code>hmac.compare_digest</code>), 3-attempt account lockouts, forced password resets, incremental per-rep JSON writes, <code>.csv</code> exports, and full <code>.json</code> backup/restore.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local JSON Persistence Layer -->
+    <section class="section container bg-alt">
+        <h2 class="section-title">Local JSON Persistence Layer (<code>data/</code>)</h2>
+        <p class="section-subtitle">All user state and telemetry are stored locally across four UTF-8 JSON schemas, flushing workout records immediately after every counted repetition (<code>save_current_rep</code>) to prevent data loss.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">&#128100;</div>
+                <h3><code>data/users.json</code></h3>
+                <p>Stores unique usernames, salted SHA-256 credentials, <code>user</code>/<code>admin</code> roles, lockout flags (<code>attempts</code>, <code>locked</code>, <code>must_change_password</code>), custom <code>weekly_goals</code>, and 3D mannequin <code>body_profile</code> measurements.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#127947;&#65039;</div>
+                <h3><code>data/exercise.json</code></h3>
+                <p>Persists session metadata (exercise, weight, unit, target sets/reps, rest interval, completion status, duration) and per-repetition telemetry arrays (rating, peak joint angle, TUT, concentric, isometric, and eccentric timings).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128203;</div>
+                <h3><code>data/routines.json</code></h3>
+                <p>Saves reusable user-scoped workout presets indexed by <code>routine_id</code> and <code>username</code> for one-click loading into Workout Setup.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128737;&#65039;</div>
+                <h3><code>data/admin_audit.json</code></h3>
+                <p>Maintains a chronological security audit log of administrative actions (<code>CREATE_USER</code>, <code>UNLOCK_USER</code>, <code>RESET_PASSWORD</code>, <code>CHANGE_ROLE</code>, <code>DELETE_USER</code>, and <code>RESTORE_DATA</code>).</p>
             </div>
         </div>
     </section>
 
     <!-- Quick Start / Terminal Block -->
     <section class="section container">
-        <h2 class="section-title">Quick Start Guide</h2>
-        <p class="section-subtitle">Instructions for cloning, compiling, and running the Raider Trainer application locally.</p>
+        <h2 class="section-title">Quick Start Guide (Windows 10 / 11)</h2>
+        <p class="section-subtitle">Clone the repository, install the pinned dependencies from <code>requirements.txt</code>, and launch <code>frontend.py</code> (a default <code>admin</code> account is automatically initialized on first launch).</p>
         
         <div class="terminal-window">
             <div class="terminal-header">
                 <span class="dot red"></span>
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
-                <span class="terminal-title">bash</span>
+                <span class="terminal-title">PowerShell / Command Prompt</span>
             </div>
             <div class="terminal-body">
-                <code><span class="prompt">$</span> git clone https://github.com/deepikaJirel/RaiderTrainer.git</code><br>
-                <code><span class="prompt">$</span> cd RaiderTrainer</code><br>
-                <code><span class="prompt">$</span> python -m venv venv</code><br>
-                <code><span class="prompt">$</span> source venv/bin/activate  <span class="comment"># or venv\Scripts\activate on Windows</span></code><br>
-                <code><span class="prompt">$</span> pip install -r requirements.txt</code><br>
-                <code><span class="prompt">$</span> python main.py</code>
+                <code><span class="prompt">&gt;</span> git clone https://github.com/deepikaJirel/RaiderTrainer.git</code><br>
+                <code><span class="prompt">&gt;</span> cd RaiderTrainer</code><br>
+                <code><span class="prompt">&gt;</span> python -m venv venv</code><br>
+                <code><span class="prompt">&gt;</span> venv\Scripts\activate</code><br>
+                <code><span class="prompt">&gt;</span> pip install -r requirements.txt</code><br>
+                <code><span class="prompt">&gt;</span> python frontend.py</code>
             </div>
         </div>
     </section>
     
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2026 Raider Trainer Development Team. Built for WSU Term Project.</p>
+            <p>&copy; 2026 Raider Trainer Development Team (Daniel Blair, Prince Patel, Dipika Jirel). Built for Wright State University CEG 4110/6110.</p>
         </div>
     </footer>
     <script src="script.js"></script>
