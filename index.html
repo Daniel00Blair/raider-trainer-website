@@ -28,9 +28,9 @@
 
     <section class="hero">
         <div class="hero-content">
-            <span class="badge">Wright State University | Term Project</span>
-            <h1>AI-Powered Exercise Form & Routine Tracker</h1>
-            <p>A full-stack desktop application combining computer vision pose estimation, automated OCR weight recognition, and real-time form scoring.</p>
+            <span class="badge">Wright State University | CEG 4110/6110 Term Project</span>
+            <h1>Offline AI Exercise Form Coach &amp; Strength Analytics</h1>
+            <p>A self-contained Windows desktop application combining real-time YOLOv8 17-keypoint pose estimation, EasyOCR dumbbell weight scanning, an interactive 3D anthropometric form guide, and per-repetition tempo analytics.</p>
             <div class="hero-buttons">
                 <a href="deliverables.html" class="btn btn-primary">View Project Documents</a>
                 <a href="https://github.com/deepikaJirel/RaiderTrainer" target="_blank" class="btn btn-outline">View on GitHub</a>
@@ -38,13 +38,12 @@
         </div>
     </section>
 
-    <!-- Final Project Demo Video Section -->
+    <!-- Remove this section if assets/final_demo.mp4 is not in your repository -->
     <section class="section container">
         <h2 class="section-title">Live System Demonstration</h2>
-        <p class="section-subtitle">A comprehensive walkthrough of Raider Trainer's real-time pose tracking, OCR weight scanning, and UI capabilities.</p>
+        <p class="section-subtitle">End-to-end walkthrough of RaiderTrainer's 3D form guide, OCR weight scanner, 3-stage calibration, live pose tracking, and post-workout analytics.</p>
         
         <div class="video-container">
-            <!-- Loads a local video file from the assets folder -->
             <video controls poster="assets/video_thumbnail.jpg">
                 <source src="assets/final_demo.mp4" type="video/mp4">
                 Your browser does not support the video tag.
@@ -52,69 +51,124 @@
         </div>
     </section>
 
-    <!-- Hardware Requirements Section -->
     <section class="section container bg-alt" style="padding-top: 3rem; padding-bottom: 3rem;">
         <div class="hardware-box">
-            <h3>🖥️ System & Hardware Requirements</h3>
+            <h3>&#128421;&#65039; System &amp; Hardware Requirements</h3>
             <ul class="hardware-list">
-                <li><strong>Minimum Resolution:</strong> 1280x720 desktop display to prevent UI clipping.</li>
-                <li><strong>Camera Requirement:</strong> Standard 720p integrated webcam or external USB camera capable of 30 FPS.</li>
-                <li><strong>Environmental Lighting:</strong> Adequate, well-lit room conditions are strictly required for the Optical Character Recognition (OCR) engine to accurately scan dumbbell weights.</li>
+                <li><strong>Operating System &amp; Runtime:</strong> Windows 10 or Windows 11 (64-bit) with Python 3.11+, 8 GB RAM, and automatic NVIDIA CUDA GPU acceleration or CPU fallback.</li>
+                <li><strong>Display Resolution:</strong> Minimum 1100&times;700 desktop resolution (1260&times;780 default CustomTkinter window geometry).</li>
+                <li><strong>Camera &amp; Audio:</strong> Integrated or USB webcam (640&times;480 minimum at 30 FPS, selectable across Camera 0&ndash;3) and standard Windows audio output for synthesized coaching cues.</li>
+                <li><strong>Environmental Lighting:</strong> Well-lit room conditions are recommended for OCR dumbbell scanning; live pose tracking automatically applies LAB CLAHE luminance enhancement in low-light environments.</li>
             </ul>
         </div>
     </section>
 
     <section class="section container">
-        <h2 class="section-title">System Features</h2>
-        <p class="section-subtitle">Tracking upper-body workouts in real-time, enforcing correct form thresholds, and monitoring strength training progress.</p>
+        <h2 class="section-title">Real-Time Pose Tracking &amp; Form Analysis</h2>
+        <p class="section-subtitle">Tracks six upper- and lower-body strength exercises with 17-keypoint COCO pose estimation, Exponential Moving Average (EMA) smoothing, and biomechanical form-plane gating.</p>
 
         <div class="feature-grid">
             <div class="feature-card">
                 <div class="feature-media">
-                    <img src="assets/yolo_bicep_curl.gif" alt="YOLOv8 Bicep Curl Tracking Demo">
+                    <img src="assets/yolo_bicep_curl.gif" alt="YOLOv8 Bicep Curl 3/4 Tracking Demo">
                 </div>
                 <div class="feature-text">
-                    <h3>Side Profile: Bicep Curls</h3>
-                    <p>Leverages YOLOv8 keypoints to compute 2D joint angles (shoulder, elbow, wrist). Categorizes form into <strong>Correct</strong>, <strong>Intermediate</strong>, and <strong>Wrong</strong> tiers in real-time.</p>
+                    <h3>Bicep Curl</h3>
+                    <p>Computes shoulder&ndash;elbow&ndash;wrist flexion angles in real time with upper-arm elbow-pin gating, classifying every rep into <strong>Correct</strong> (&le; 64&deg;), <strong>Intermediate</strong> (65&deg;&ndash;90&deg;), or <strong>Wrong</strong> tiers.</p>
                 </div>
             </div>
 
             <div class="feature-card reverse">
                 <div class="feature-media">
-                    <img src="assets/yolo_military_press.gif" alt="YOLOv8 Military Press Tracking Demo">
+                    <img src="assets/yolo_military_press.gif" alt="YOLOv8 Shoulder Press 3/4 Tracking Demo">
                 </div>
                 <div class="feature-text">
-                    <h3>Frontal Profile: Military Press</h3>
-                    <p>Tracks bilateral upper-body exercises, evaluating dual elbow extension thresholds simultaneously without joint occlusion.</p>
+                    <h3>Shoulder Press</h3>
+                    <p>Evaluates bilateral or unilateral overhead elbow extension (&ge; 140&deg; for <strong>Correct</strong>) and verifies that both wrists lock out cleanly above shoulder height.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-media">
+                    <img src="assets/yolo_hammer_curl.gif" alt="YOLOv8 Hammer Curl 3/4 Tracking Demo">
+                </div>
+                <div class="feature-text">
+                    <h3>Hammer Curl</h3>
+                    <p>Tracks neutral-grip dumbbell curls (&le; 74&deg; for <strong>Correct</strong>) while enforcing a neutral wrist plane check to prevent outward elbow flare.</p>
+                </div>
+            </div>
+
+            <div class="feature-card reverse">
+                <div class="feature-media">
+                    <img src="assets/yolo_front_raise.gif" alt="YOLOv8 Front Raise 3/4 Tracking Demo">
+                </div>
+                <div class="feature-text">
+                    <h3>Front Raise</h3>
+                    <p>Measures forward hip&ndash;shoulder&ndash;wrist elevation (&ge; 62&deg; for <strong>Correct</strong>), enforces straight-arm alignment, and triggers a safety alert if elevation exceeds 108&deg;.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-media">
+                    <img src="assets/yolo_lateral_raise.gif" alt="YOLOv8 Lateral Raise 3/4 Tracking Demo">
+                </div>
+                <div class="feature-text">
+                    <h3>Lateral Raise</h3>
+                    <p>Tracks bilateral shoulder abduction (&ge; 62&deg; for <strong>Correct</strong>) paired with an outward lateral reach gate to distinguish true side raises from forward swinging.</p>
+                </div>
+            </div>
+
+            <div class="feature-card reverse">
+                <div class="feature-media">
+                    <img src="assets/yolo_squat.gif" alt="YOLOv8 Squat 3/4 Tracking Demo">
+                </div>
+                <div class="feature-text">
+                    <h3>Squat (Full-Body &amp; Desk Mode)</h3>
+                    <p>Evaluates hip&ndash;knee&ndash;ankle flexion depth (&le; 100&deg; for <strong>Correct</strong>) and automatically switches to an upper-body vertical hip/shoulder Y-drop fallback when knees are occluded below desk height.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section class="section container bg-alt">
-        <h2 class="section-title">Additional Capabilities</h2>
+        <h2 class="section-title">System Capabilities</h2>
         <div class="card-grid">
             <div class="card">
-                <div class="card-icon">🏷️</div>
-                <h3>Automated OCR Weight Scan</h3>
-                <p>Uses Optical Character Recognition (OCR) algorithms to automatically scan and identify the printed numbers on hand weights (5, 10, or 15 lbs) prior to a routine.</p>
+                <div class="card-icon">&#127991;&#65039;</div>
+                <h3>OCR &amp; Manual Weight Entry</h3>
+                <p>Scans dumbbell weight markings (0.5&ndash;1500 lb/kg) via a live 55%&times;45% Region-of-Interest EasyOCR modal with CLAHE sharpening, or accepts validated manual numeric input including bodyweight (0 lb/kg) squats.</p>
             </div>
             <div class="card">
-                <div class="card-icon">🔒</div>
-                <h3>Account Security</h3>
-                <p>Role-based access control locking users out after 3 failed attempts, accompanied by an Admin management dashboard.</p>
+                <div class="card-icon">&#129485;</div>
+                <h3>3D Anthropometric Form Guide</h3>
+                <p>Previews proper movement mechanics on an interactive 3D mannequin with 360&deg; yaw rotation, five camera presets, 1.0x/0.5x playback speeds, five coaching tabs, and real-time limb scaling based on user gender, height, and weight.</p>
             </div>
             <div class="card">
-                <div class="card-icon">📊</div>
-                <h3>Adaptive Analytics</h3>
-                <p>Evaluates post-workout user feedback to suggest adjusted reps and weights, rendering daily historical progress on embedded charts.</p>
+                <div class="card-icon">&#128202;</div>
+                <h3>Tempo, Trends &amp; CSV Export</h3>
+                <p>Measures per-rep Time Under Tension (concentric, isometric, and eccentric split), generates post-workout KPI reports and coaching takeaways, plots multi-metric trend charts with rolling averages and PR cards, and exports data to <code>.csv</code>.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#127919;</div>
+                <h3>Saved Routines &amp; Weekly Goals</h3>
+                <p>Saves reusable workout presets, tracks consecutive training day streaks, and monitors Monday&ndash;Sunday weekly goal progress rings across global targets and individual exercises.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128274;</div>
+                <h3>Account Security &amp; Admin Suite</h3>
+                <p>Secures accounts with salted SHA-256 password hashing (12+ characters), 3-attempt lockout protection, forced password resets, a role-isolated Administrator Dashboard, full JSON backup/restore, and security audit logging.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">&#128190;</div>
+                <h3>Offline Incremental Storage</h3>
+                <p>Runs 100% locally without cloud dependencies across four structured JSON data files, flushing telemetry immediately after every counted repetition to prevent data loss.</p>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2026 Raider Trainer Development Team. Built for WSU Term Project.</p>
+            <p>&copy; 2026 Raider Trainer Development Team (Daniel Blair, Prince Patel, Dipika Jirel). Built for Wright State University CEG 4110/6110.</p>
         </div>
     </footer>
     <script src="script.js"></script>
